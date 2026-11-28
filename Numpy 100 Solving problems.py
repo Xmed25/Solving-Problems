@@ -583,6 +583,186 @@ print(np.sort(sales)[::-1])
 print(np.argmax(sales))
 print(len(sales[(sales>=2000)]))
 
+# Problem 40
+# Create three arrays:
+# - An array containing integers from 10 to 50.
+# - An array containing 10 zeros.
+# - An array containing all even numbers from 2 to 30.
+import numpy as np
+print(np.arange(10,51))
+print(np.zeros(10))
+print(np.arange(2, 31, 2))
+
+# Problem 41
+# Given:
+# arr = np.array([
+#   [10, 20, 30], 
+#   [40, 50, 60],
+#   [70, 80, 90]])
+
+# Find the number of dimensions, shape, total number of elements, data type and memory consumption in bytes.
+import numpy as np
+arr = np.array([
+  [10, 20, 30], 
+  [40, 50, 60],
+  [70, 80, 90]])
+print(arr.ndim)
+print(arr.shape)
+print(arr.size)
+print(arr.dtype)
+print(arr.nbytes)
+
+# Problem 42 
+# Create a one-dimensional array containing integers from 1 to 24, then reshape it into:
+# - A 4 × 6 matrix.
+# - A 2 × 3 × 4 three-dimensional array.
+# - A 24 × 1 column vector.
+# - A one-dimensional array again.
+import numpy as np
+arr=np.arange(1,25)
+arr2d=arr.reshape(4,6)
+arr3d=arr.reshape(2,3,4)
+arrnd=arr.reshape(24,1)
+print(arr2d)
+print(arr3d)
+print(arrnd)
+print(arr3d.flatten())
+
+# Problem 43
+# Given:
+# arr = np.arange(1, 26).reshape(5, 5)
+# Extract the following:
+# - The third row.
+# - The last column.
+# - The central 3 × 3 matrix.
+# - The four corners.
+# - The entire matrix in reverse row and column order.
+import numpy as np
+arr = np.arange(1, 26).reshape(5, 5)
+print(arr)
+print(arr[2])
+print(arr[:,-1]) # last column
+print(arr[1:4,1:4]) # The central 3x3 matrix
+print(arr[0, 0], arr[0, -1], arr[-1, 0], arr[-1, -1])   #  1  5 21 25
+print(arr[::-1,::-1]) # The entire matrix in reverse row and column order
+
+# Problem 44
+# Create matrix using NumPy functions without manually entering its elements.
+import numpy as np
+matrix=np.eye(5,dtype=int) # 5x5 matrix
+print(matrix)
+
+# Problem 45
+# Given:
+# a = np.array([10, 20, 30, 40, 50])
+# b = np.array([2, 4, 6, 8, 10])
+# Calculate:
+# - Element-wise addition and subtraction.
+# - Element-wise multiplication and division.
+# - The square of every element in a.
+# - The square root of every element in b.
+# - The dot product of both arrays.
+import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+b = np.array([2, 4, 6, 8, 10])
+print(a+b)
+print(a-b)
+print(a*b)
+print(a/b)
+print(a**2)
+print(np.sqrt(b))
+print(np.dot(a,b)) # multiplaction then sum
+
+# Problem 46
+# Given:
+# arr = np.array([12, -5, 0, 18, -9, 25, 30, -3, 7])
+# Perform the following operations independently on the original array:
+# - Extract all positive numbers.
+# - Extract all negative numbers.
+# - Extract numbers greater than 10 and smaller than 30.
+# - Replace all negative numbers with zero.
+# - Replace all even numbers with 100.
+import numpy as np
+arr = np.array([12, -5, 0, 18, -9, 25, 30, -3, 7])
+print(arr[arr>0])
+print(arr[arr<0])
+print(arr[(arr>10)&(arr<30)])
+arr1=arr.copy()
+arr1[arr<0]=0
+arr2=arr.copy()
+arr2[arr2%2==0]=100
+print(arr1)
+print(arr2)
+
+# Problem 47
+# Given the following student grades, where each row represents a student and each column represents a subject:
+# grades = np.array([    [85, 90, 78],    [70, 65, 80],    [95, 88, 92],    [60, 75, 68]])
+# Calculate:
+# - The average grade of each student.
+# - The average grade of each subject.
+# - The highest grade in each subject.
+# - The lowest grade of each student.
+# - The standard deviation of all grades.
+# - The index of the student with the highest average.
+import numpy as np
+grades = np.array([
+  [85, 90, 78],
+  [70, 65, 80],
+  [95, 88, 92],
+  [60, 75, 68]])
+print(np.mean(grades,axis=0)) # The average grade of each subject.
+print(np.mean(grades,axis=1)) # The average grade of each student
+print(np.max(grades,axis=0)) # The highest grade in each subject
+print(np.min(grades,axis=1)) # The lowest grade of each student.
+print(np.std(grades))
+print(np.argmax(np.mean(grades,axis=1))) # The index of the student with the highest average.
+
+# Problem 48 
+# Generate a 5 × 5 matrix containing random integers between 1 and 100, inclusive.
+# Then:
+# - Sort each row independently.
+# - Sort each column independently.
+# - Find the largest and smallest values.
+# - Find the unique values.
+# - Count how many elements are greater than 50.
+# - Find the position of the maximum value in the original matrix.
+import numpy as np
+matrix=np.random.randint(1,101,(5,5))
+print(np.sort(matrix,axis=1))
+print(np.sort(matrix, axis=0))
+print(np.max(matrix))
+print(np.min(matrix))
+print(np.unique(matrix))
+print(len(matrix[matrix>50]))
+print(np.argmax(matrix))
+
+# Problem 49
+# Given:
+# A = np.array([    [10, 20, 30],    [40, 50, 60],    [70, 80, 90]])
+# B = np.array([1, 2, 3])
+# C = np.array([10, 20, 30])
+# Using broadcasting:
+# - Add B to every row of A.
+# - Multiply every column of A by its corresponding value in B.
+# - Subtract 10 from the first row, 20 from the second row and 30 from the third row using C.
+# - Subtract each column's mean from its corresponding column.
+import numpy as np
+A = np.array([
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]])
+B = np.array([1, 2, 3])
+C = np.array([10, 20, 30])
+
+print(A + B)
+print(A * B)
+print(A - C[:, np.newaxis])
+print(A - np.mean(A, axis=0))
+
+
+
+
+
 
 
 
