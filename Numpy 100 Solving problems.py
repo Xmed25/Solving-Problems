@@ -759,7 +759,17 @@ print(A * B)
 print(A - C[:, np.newaxis])
 print(A - np.mean(A, axis=0))
 
-
+# Problem 50
+# Create a 4 x 3 matrix using the numbers 1 through 12. Predict its ndim, shape and size before printing
+# them.
+import numpy as np
+m=np.arange(1,13).reshape(4,3)
+ndim=2
+shape=(4,3)
+size=4*3
+for a in (m,ndim,shape,size):
+  print(a)
+print(ndim==m.ndim,shape==m.shape,size==m.size)
 
 
 
